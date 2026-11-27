@@ -266,6 +266,9 @@ app.put('/api/appointment/:id', async(req,res)=>{
         
         await Appointment.findByIdAndUpdate({_id:req.params.id},{   title:req.body.title,
                                                                     description:req.body.description,
+                                                                    subtask1:req.body.subtask1,
+                                                                    subtask2:req.body.subtask2,
+                                                                    subtask3:req.body.subtask3,
                                                                     year:req.body.year,
                                                                     month:req.body.month,
                                                                     monthNum,

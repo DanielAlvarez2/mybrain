@@ -71,6 +71,9 @@ export default function Ady() {
                                                                             body:JSON.stringify({
                                                                                 title:formData.get('title'),
                                                                                 description:formData.get('description'),
+                                                                                subtask1:formData.get('subtask1'),
+                                                                                subtask2:formData.get('subtask2'),
+                                                                                subtask3:formData.get('subtask3'),
                                                                                 year:formData.get('year'),
                                                                                 month:formData.get('month'),
                                                                                 day:formData.get('day'),
@@ -174,7 +177,7 @@ export default function Ady() {
                                             id={`edit-appointment-${appointment._id}`}>
                                         <span style={{color:'blue'}}>CHANGE TO:</span><br/>
 
-                                        <div style={{display:'flex'}}>
+                                        <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
                                             <div style={{display:'flex',gap:'0px'}}>
                                                 <label>
                                                     Month:<br/>
@@ -249,7 +252,8 @@ export default function Ady() {
                                                 </label>
 
                                             </div>
-                                            <div style={{marginLeft:'auto'}}>
+
+                                            <div>
                                                 <label>
                                                     Time: (optional)<br/>
                                                     <select name='hour' 
@@ -373,7 +377,35 @@ export default function Ady() {
                                                         style={{width:'100%'}} 
                                                         defaultValue={appointment.description}
                                             ></textarea>
-                                        </label><br/><br/>
+                                        </label><br/>
+
+                <label>
+                    &nbsp;&nbsp;SubTask 1:<br/>
+                    &nbsp;&nbsp;<input  type='text' 
+                                        defaultValue={appointment.subtask1}
+                                        name='subtask1' 
+                                        style={{width:'95%'}}/>
+                </label>
+
+                <br/><br/>
+                <label>
+                    &nbsp;&nbsp;SubTask 2:<br/>
+                    &nbsp;&nbsp;<input  type='text' 
+                                        defaultValue={appointment.subtask2}
+                                        name='subtask2' 
+                                        style={{width:'95%'}}/>
+                </label>
+
+                <br/><br/>
+                <label>
+                    &nbsp;&nbsp;SubTask 3:<br/>
+                    &nbsp;&nbsp;<input  type='text' 
+                                        defaultValue={appointment.subtask3}
+                                        name='subtask3' 
+                                        style={{width:'95%'}}/>
+                </label>
+                <br/><br/>
+
 
                                         <label>
                                             AFTER this event occurs:<br/>
