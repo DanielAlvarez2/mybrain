@@ -61,6 +61,63 @@ export default function App() {
             .catch(err=>console.log(err))
     }
 
+    async function markSubtask1Incomplete(id){
+      await fetch(`${BASE_URL}/api/toggle-task1-completed/${id}`,{method:'PUT',
+                                                            headers:{'Content-Type':'application/json'},
+                                                            body: JSON.stringify({subtask1status:'incomplete'})
+      })
+        .then(getAppointments)
+        .catch(err=>console.log(err))
+    }
+
+
+    async function markSubtask1Completed(id){
+      await fetch(`${BASE_URL}/api/toggle-task1-completed/${id}`,{method:'PUT',
+                                                            headers:{'Content-Type':'application/json'},
+                                                            body: JSON.stringify({subtask1status:'completed'})
+      })
+        .then(getAppointments)
+        .catch(err=>console.log(err))
+    }
+
+    async function markSubtask2Incomplete(id){
+      await fetch(`${BASE_URL}/api/toggle-task2-completed/${id}`,{method:'PUT',
+                                                            headers:{'Content-Type':'application/json'},
+                                                            body: JSON.stringify({subtask2status:'incomplete'})
+      })
+        .then(getAppointments)
+        .catch(err=>console.log(err))
+    }
+
+
+    async function markSubtask2Completed(id){
+      await fetch(`${BASE_URL}/api/toggle-task2-completed/${id}`,{method:'PUT',
+                                                            headers:{'Content-Type':'application/json'},
+                                                            body: JSON.stringify({subtask2status:'completed'})
+      })
+        .then(getAppointments)
+        .catch(err=>console.log(err))
+    }
+
+    async function markSubtask3Incomplete(id){
+      await fetch(`${BASE_URL}/api/toggle-task3-completed/${id}`,{method:'PUT',
+                                                            headers:{'Content-Type':'application/json'},
+                                                            body: JSON.stringify({subtask3status:'incomplete'})
+      })
+        .then(getAppointments)
+        .catch(err=>console.log(err))
+    }
+
+
+    async function markSubtask3Completed(id){
+      await fetch(`${BASE_URL}/api/toggle-task3-completed/${id}`,{method:'PUT',
+                                                            headers:{'Content-Type':'application/json'},
+                                                            body: JSON.stringify({subtask3status:'completed'})
+      })
+        .then(getAppointments)
+        .catch(err=>console.log(err))
+    }
+
     async function markCompleted(id){
       await fetch(`${BASE_URL}/api/toggle-completed/${id}`,{method:'PUT',
                                                             headers:{'Content-Type':'application/json'},
@@ -129,7 +186,8 @@ export default function App() {
                           appointment.day == Date().slice(8,10) &&  
                           appointment.year == Date().slice(11,15) &&  
 
-                          <div key={appointment._id} style={{display:'flex',gap:'10px',alignItems:'center'}}>
+                          <div key={appointment._id} style={{display:'flex',flexDirection:'column',gap:'0px',alignItems:'flex-start'}}>
+                            <div style={{display:'flex',alignItems:'center',gap:'10px'}}>
                             <div>
                               {
                                 appointment.status == 'completed' ? 
@@ -158,12 +216,57 @@ export default function App() {
                                       </b>
                                       {appointment.title}<br/>
                                       <span className='description'>
-                                        {appointment.description && <>{appointment.description}<br/></>}
+                                        {appointment.description && <>{appointment.description}</>}
                                       </span>
-                                      <br/>
+                                      
                                 </span>
                               </span>
-                            </div>                                      
+                            </div>   
+</div>
+
+                            <div>
+                                      {appointment.subtask1 && 
+                                        <div style={{display:'flex',paddingLeft:'40px'}}>
+                                          <div>
+                                            {
+                                              appointment.subtask1status == 'completed' ? 
+                                              <PiCheckSquareDuotone style={{cursor:'pointer'}} onClick={()=>markSubtask1Incomplete(appointment._id)} /> 
+                                              : 
+                                              <PiSquare style={{cursor:'pointer'}} onClick={()=>markSubtask1Completed(appointment._id)} />
+                                            }
+                                          </div>
+                                          <div className={appointment.subtask1status == 'completed' && 'strikethrough'}>&nbsp;<span style={{color:'black'}}>{appointment.subtask1}</span></div>
+                                        </div>
+                                      }
+                                      {appointment.subtask2 && 
+                                        <div style={{display:'flex',paddingLeft:'40px'}}>
+                                          <div>
+                                            {
+                                              appointment.subtask2status == 'completed' ? 
+                                              <PiCheckSquareDuotone style={{cursor:'pointer'}} onClick={()=>markSubtask2Incomplete(appointment._id)} /> 
+                                              : 
+                                              <PiSquare style={{cursor:'pointer'}} onClick={()=>markSubtask2Completed(appointment._id)} />
+                                            }
+                                          </div>
+                                          <div className={appointment.subtask2status == 'completed' && 'strikethrough'}>&nbsp;<span style={{color:'black'}}>{appointment.subtask2}</span></div>
+                                        </div>
+                                      }
+                                      {appointment.subtask3 && 
+                                        <div style={{display:'flex',paddingLeft:'40px'}}>
+                                          <div>
+                                            {
+                                              appointment.subtask3status == 'completed' ? 
+                                              <PiCheckSquareDuotone style={{cursor:'pointer'}} onClick={()=>markSubtask3Incomplete(appointment._id)} /> 
+                                              : 
+                                              <PiSquare style={{cursor:'pointer'}} onClick={()=>markSubtask3Completed(appointment._id)} />
+                                            }
+                                          </div>
+                                          <div className={appointment.subtask3status == 'completed' && 'strikethrough'}>&nbsp;<span style={{color:'black'}}>{appointment.subtask3}</span></div>
+                                        </div>
+                                      }
+
+                            </div>                                   
+                          <br/>
                           </div>
                       )
                   })}

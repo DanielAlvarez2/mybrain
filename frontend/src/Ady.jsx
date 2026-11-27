@@ -45,6 +45,9 @@ export default function Ady() {
                                                     body:JSON.stringify({
                                                         title:formData.get('title'),
                                                         description:formData.get('description'),
+                                                        subtask1:formData.get('subtask1'),
+                                                        subtask2:formData.get('subtask2'),
+                                                        subtask3:formData.get('subtask3'),
                                                         year:formData.get('year'),
                                                         month:formData.get('month'),
                                                         day:formData.get('day'),
@@ -152,6 +155,9 @@ export default function Ady() {
                                 <span className='description'>
                                     {appointment.description && <>{appointment.description}<br/></>}
                                 </span>
+                                {appointment.subtask1 ? <div> &nbsp;&nbsp; - {appointment.subtask1}</div> : ''}
+                                {appointment.subtask2 ? <div> &nbsp;&nbsp; - {appointment.subtask2}</div> : ''}
+                                {appointment.subtask3 ? <div> &nbsp;&nbsp; - {appointment.subtask3}</div> : ''}
                                 {appointment.eventType == 'recurring' && ' -- save as RECURRING --'}
                                 {appointment.eventType == 'history' && ' -- save in HISTORY --'}
                                 {appointment.eventType == 'delete' && ' -- DELETE after event --'}
@@ -640,8 +646,27 @@ export default function Ady() {
                                 rows='5'
                                 style={{width:'100%'}} 
                     ></textarea>
-                </label><br/><br/>
+                </label>
 
+                <br/>
+                <label>
+                    &nbsp;&nbsp;SubTask 1:<br/>
+                    &nbsp;&nbsp;<input type='text' name='subtask1' style={{width:'95%'}}/>
+                </label>
+
+                <br/><br/>
+                <label>
+                    &nbsp;&nbsp;SubTask 2:<br/>
+                    &nbsp;&nbsp;<input type='text' name='subtask2' style={{width:'95%'}}/>
+                </label>
+
+                <br/><br/>
+                <label>
+                    &nbsp;&nbsp;SubTask 3:<br/>
+                    &nbsp;&nbsp;<input type='text' name='subtask3' style={{width:'95%'}}/>
+                </label>
+
+                <br/><br/>
                 <label>
                     AFTER this event occurs:<br/>
 

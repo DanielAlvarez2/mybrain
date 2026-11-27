@@ -160,13 +160,14 @@ justifyContent:'center'}}>
                           appointment.day == Date().slice(8,10) &&  
                           appointment.year == Date().slice(11,15) &&  
 
-                          <div key={appointment._id} style={{display:'flex',gap:'10px',alignItems:'center'}}>
+                          <div key={appointment._id} style={{display:'flex',flexDirection:'column',gap:'0px',alignItems:'flex-start'}}>
+                            <div style={{display:'flex',alignItems:'center',gap:'10px'}}>
                             <div>
                               {
                                 appointment.status == 'completed' ? 
-                                  <PiCheckSquareDuotone style={{cursor:'pointer'}} onClick={()=>markIncomplete(appointment._id)} /> 
+                                  <PiCheckSquareDuotone /> 
                                 : 
-                                  <PiSquare style={{cursor:'pointer'}} onClick={()=>markCompleted(appointment._id)} />
+                                  <PiSquare />
                               }
                               
                               
@@ -189,12 +190,57 @@ justifyContent:'center'}}>
                                       </b>
                                       {appointment.title}<br/>
                                       <span className='description'>
-                                        {appointment.description && <>{appointment.description}<br/></>}
+                                        {appointment.description && <>{appointment.description}</>}
                                       </span>
-                                      <br/>
+                                      
                                 </span>
                               </span>
-                            </div>                                      
+                            </div>   
+</div>
+
+                            <div>
+                                      {appointment.subtask1 && 
+                                        <div style={{display:'flex',paddingLeft:'40px'}}>
+                                          <div>
+                                            {
+                                              appointment.subtask1status == 'completed' ? 
+                                              <PiCheckSquareDuotone /> 
+                                              : 
+                                              <PiSquare />
+                                            }
+                                          </div>
+                                          <div className={appointment.subtask1status == 'completed' && 'strikethrough'}>&nbsp;<span style={{color:'black'}}>{appointment.subtask1}</span></div>
+                                        </div>
+                                      }
+                                      {appointment.subtask2 && 
+                                        <div style={{display:'flex',paddingLeft:'40px'}}>
+                                          <div>
+                                            {
+                                              appointment.subtask2status == 'completed' ? 
+                                              <PiCheckSquareDuotone /> 
+                                              : 
+                                              <PiSquare />
+                                            }
+                                          </div>
+                                          <div className={appointment.subtask2status == 'completed' && 'strikethrough'}>&nbsp;<span style={{color:'black'}}>{appointment.subtask2}</span></div>
+                                        </div>
+                                      }
+                                      {appointment.subtask3 && 
+                                        <div style={{display:'flex',paddingLeft:'40px'}}>
+                                          <div>
+                                            {
+                                              appointment.subtask3status == 'completed' ? 
+                                              <PiCheckSquareDuotone /> 
+                                              : 
+                                              <PiSquare />
+                                            }
+                                          </div>
+                                          <div className={appointment.subtask3status == 'completed' && 'strikethrough'}>&nbsp;<span style={{color:'black'}}>{appointment.subtask3}</span></div>
+                                        </div>
+                                      }
+
+                            </div>                                   
+                          <br/>
                           </div>
                       )
                   })}

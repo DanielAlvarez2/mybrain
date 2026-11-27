@@ -3,6 +3,12 @@ const mongoose = require('mongoose')
 const AppointmentSchema = new mongoose.Schema({
     title: {type:String},
     description: {type:String},
+    subtask1:{type:String},
+    subtask2:{type:String},
+    subtask3:{type:String},
+    subtask3status:{type:String},
+    subtask2status:{type:String},
+    subtask1status:{type:String},
     year: {type:Number},
     month: {type:String},
     monthNum: {type:Number},

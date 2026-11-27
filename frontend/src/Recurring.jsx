@@ -130,8 +130,13 @@ export default function Recurring() {
                                 <span className='description'>
                                     {appointment.description && <>{appointment.description}<br/></>}
                                 </span>
-                                
-                                
+                                {appointment.subtask1 ? <div> &nbsp;&nbsp; - {appointment.subtask1}</div> : ''}
+                                {appointment.subtask2 ? <div> &nbsp;&nbsp; - {appointment.subtask2}</div> : ''}
+                                {appointment.subtask3 ? <div> &nbsp;&nbsp; - {appointment.subtask3}</div> : ''}
+                                {appointment.eventType == 'recurring' && ' -- save as RECURRING --'}
+                                {appointment.eventType == 'history' && ' -- save in HISTORY --'}
+                                {appointment.eventType == 'delete' && ' -- DELETE after event --'}
+                                <br/>
                                 <form onSubmit={handleSubmit}>
 
                                     <input  type='hidden' 
@@ -145,7 +150,7 @@ export default function Recurring() {
                                         <span style={{color:'blue'}}>CHANGE TO:</span><br/>
 
                                         <div style={{display:'flex'}}>
-                                            <div style={{display:'flex',gap:'20px'}}>
+                                            <div style={{display:'flex',gap:'0px'}}>
                                                 <label>
                                                     Month:<br/>
                                                     <select name='month' 
@@ -311,7 +316,7 @@ export default function Recurring() {
                                                     <select name='ampm' 
                                                             
                                                             defaultValue={appointment.ampm}>
-                                                        <option disabled value=''>am/pm</option>
+                                                        <option value=''>am/pm</option>
                                                         <option value='am'>am</option>
                                                         <option value='pm'>pm</option>
                                                     </select>
@@ -338,9 +343,9 @@ export default function Recurring() {
                                         <br/>
                                         <label>
                                             Description: (optional)<br/>
-                                            <textarea   name='description' 
+                                            <textarea   name='description'
                                                         rows='5'
-                                                        style={{width:'100%'}}
+                                                        style={{width:'100%'}} 
                                                         defaultValue={appointment.description}
                                             ></textarea>
                                         </label><br/><br/>
@@ -369,7 +374,7 @@ export default function Recurring() {
                                                     style={{cursor:'pointer'}}
                                                     name={`event-type-${appointment._id}`} 
                                                     /> &nbsp;DELETE it<br/>
-                                        </label><br/>
+                                        </label><br/><br/>
 
                                         <input  type='submit' 
                                                 value='UPDATE'
